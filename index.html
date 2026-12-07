@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Missed Calls Mean Lost Jobs | Donneshia Legacy AI</title>
+  <meta name="description" content="Missed-call text-back for Jonesboro and Northeast Arkansas businesses. When you miss a call, the customer gets an automatic text within 60 seconds with a booking link. Free 7-day trial. HVAC, plumbing, roofing, cleaning, and salons.">
+  <meta name="theme-color" content="#12243f">
+  <link rel="canonical" href="https://donneshia42.github.io/missed-call-text-back/">
+  <meta property="og:title" content="Missed Calls Mean Lost Jobs | Donneshia Legacy AI">
+  <meta property="og:description" content="When a Jonesboro customer hits your voicemail, they often call the next company. We text them back within 60 seconds with a booking link. Free 7-day trial.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://donneshia42.github.io/missed-call-text-back/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2312243f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='14' font-weight='700' fill='%23c4a35a'%3EDL%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy: #1b365d;
+      --navy-deep: #12243f;
+      --gold: #b0892e;
+      --gold-soft: #e8d7a8;
+      --paper: #f7f4ef;
+      --paper-2: #efe9df;
+      --ink: #1c1a17;
+      --muted: #4a463f;
+      --line: #d9d0c3;
+      --white: #ffffff;
+      --focus: #0b57d0;
+      --error: #8b1e1e;
+      --ok: #1d4a2a;
+      --max: 68rem;
+      --pad: clamp(1.15rem, 4vw, 1.75rem);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      text-rendering: optimizeLegibility;
+      overflow-wrap: break-word;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: var(--navy); text-underline-offset: 0.15em; overflow-wrap: anywhere; }
+    a:hover { color: var(--navy-deep); }
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+    .skip {
+      position: absolute;
+      left: 0.75rem;
+      top: -3rem;
+      z-index: 100;
+      background: var(--navy-deep);
+      color: var(--white);
+      padding: 0.6rem 1rem;
+      border-radius: 0.25rem;
+      font-weight: 700;
+    }
+    .skip:focus { top: 0.75rem; }
+    .wrap {
+      width: min(var(--max), 100%);
+      margin-inline: auto;
+      padding-inline: var(--pad);
+    }
+    .site-header {
+      background: var(--navy-deep);
+      color: var(--white);
+      border-bottom: 4px solid var(--gold);
+    }
+    .site-header .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 3.75rem;
+      padding-block: 0.65rem;
+    }
+    .brand {
+      color: inherit;
+      text-decoration: none;
+      min-width: 0;
+    }
+    .brand:hover { color: inherit; }
+    .brand-name {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+    }
+    .brand-place {
+      display: block;
+      color: var(--gold-soft);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .header-cta {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gold);
+      color: var(--navy-deep);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 0.55rem 0.9rem;
+      min-height: 2.75rem;
+      border-radius: 0.3rem;
+    }
+    .header-cta:hover { color: var(--navy-deep); filter: brightness(1.05); }
+    .hero {
+      background:
+        linear-gradient(180deg, rgba(18, 36, 63, 0.92), rgba(18, 36, 63, 0.88)),
+        repeating-linear-gradient(-45deg, #163056 0 12px, #12243f 12px 24px);
+      color: var(--white);
+      padding: clamp(2.25rem, 7vw, 4.75rem) 0 clamp(2.5rem, 8vw, 5rem);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 0.85rem;
+    }
+    h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; line-height: 1.2; font-weight: 700; }
+    h1 {
+      font-size: clamp(2rem, 7.2vw, 3.4rem);
+      max-width: 16ch;
+      margin-bottom: 1rem;
+    }
+    .lede {
+      font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+      max-width: 38rem;
+      color: #f3eee6;
+      margin-bottom: 1.6rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3rem;
+      padding: 0.7rem 1.25rem;
+      border-radius: 0.35rem;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      border: 2px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy-deep);
+      border-color: var(--gold);
+    }
+    .btn-primary:hover { color: var(--navy-deep); filter: brightness(1.06); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.65);
+    }
+    .btn-ghost:hover { color: var(--white); background: rgba(255, 255, 255, 0.08); }
+    section { padding: clamp(2.4rem, 6vw, 4.25rem) 0; }
+    .section-kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    h2 { font-size: clamp(1.6rem, 4vw, 2.15rem); margin-bottom: 0.85rem; color: var(--navy-deep); }
+    h3 { font-size: 1.15rem; color: var(--navy-deep); margin-bottom: 0.4rem; }
+    .prose { max-width: 42rem; }
+    .prose p + p { margin-top: 0.9rem; }
+    .alt { background: var(--paper-2); }
+    .navy-band {
+      background: var(--navy);
+      color: var(--white);
+    }
+    .navy-band h2, .navy-band h3 { color: var(--white); }
+    .navy-band .section-kicker { color: var(--gold-soft); }
+    .steps {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    @media (min-width: 720px) {
+      .steps { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    }
+    .step {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--gold);
+      border-radius: 0.4rem;
+      padding: 1.15rem 1.1rem 1.25rem;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 999px;
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.7rem;
+    }
+    .who-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 1.35rem;
+    }
+    @media (max-width: 719px) {
+      .who-grid .who-card:last-child { grid-column: 1 / -1; }
+    }
+    @media (min-width: 720px) {
+      .who-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+    .who-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 0.4rem;
+      padding: 1rem 0.8rem;
+      text-align: center;
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+    .who-note { margin-top: 1.15rem; max-width: 42rem; }
+    .price-card {
+      margin-top: 1.5rem;
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 0.5rem;
+      padding: 1.5rem 1.25rem 1.6rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+      max-width: 28rem;
+    }
+    .price-card h3 { margin-bottom: 0.25rem; }
+    .price {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: clamp(2rem, 6vw, 2.6rem);
+      font-weight: 700;
+      color: var(--navy-deep);
+      line-height: 1.15;
+      margin: 0.35rem 0 0.7rem;
+    }
+    .price span { font-size: 1.05rem; font-family: "Source Sans 3", sans-serif; font-weight: 600; color: var(--muted); }
+    .price-card p { color: var(--muted); }
+    .trial-badge {
+      display: inline-block;
+      background: #eef6ef;
+      color: var(--ok);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+    .faq { display: grid; gap: 0.7rem; margin-top: 1.25rem; max-width: 46rem; }
+    details {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 0.4rem;
+      padding: 0.9rem 1rem;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--navy-deep);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-weight: 700;
+      font-size: 1.35rem;
+      line-height: 1;
+      color: var(--navy);
+    }
+    details[open] summary::after { content: "–"; }
+    details p { margin-top: 0.65rem; color: var(--muted); }
+    form {
+      margin-top: 1.4rem;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 0.5rem;
+      padding: 1.2rem;
+      display: grid;
+      gap: 0.95rem;
+      max-width: 38rem;
+    }
+    .field { display: grid; gap: 0.35rem; }
+    label { font-weight: 700; color: var(--navy-deep); }
+    .hint { font-weight: 400; color: var(--muted); font-size: 0.9rem; }
+    input, select, textarea {
+      width: 100%;
+      min-height: 2.85rem;
+      border: 1.5px solid #b9b1a4;
+      border-radius: 0.3rem;
+      padding: 0.55rem 0.7rem;
+      font: inherit;
+      background: var(--white);
+      color: var(--ink);
+    }
+    textarea { min-height: 7rem; resize: vertical; }
+    input:user-invalid, select:user-invalid, textarea:user-invalid,
+    .is-invalid { border-color: var(--error); }
+    .error {
+      color: var(--error);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+    }
+    .error.show { display: block; }
+    .form-note { color: var(--muted); font-size: 0.95rem; max-width: 38rem; }
+    #form-status {
+      margin-top: 0.85rem;
+      max-width: 38rem;
+      font-weight: 600;
+    }
+    #form-status.ok { color: var(--ok); }
+    #form-status.err { color: var(--error); }
+    .direct-email { margin-top: 1rem; }
+    footer {
+      background: var(--navy-deep);
+      color: #e8e2d8;
+      padding: 1.75rem 0 2rem;
+      font-size: 0.95rem;
+    }
+    footer a { color: var(--gold-soft); }
+    footer .brand-name { color: var(--white); margin-bottom: 0.35rem; display: block; }
+    footer p + p { margin-top: 0.55rem; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top">
+        <span class="brand-name">Donneshia Legacy AI</span>
+        <span class="brand-place">Jonesboro, Arkansas</span>
+      </a>
+      <a class="header-cta" href="#contact">Start free trial</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <p class="eyebrow">Missed-call text-back for local businesses</p>
+        <h1>Missed calls mean lost jobs.</h1>
+        <p class="lede">When a customer in Jonesboro or Northeast Arkansas reaches your voicemail, they often hang up and dial the next company. Donneshia Legacy AI sends an automatic text within 60 seconds — with a booking link — so they can still schedule with you.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Start a free 7-day trial</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem">
+      <div class="wrap">
+        <p class="section-kicker">The problem</p>
+        <h2>The job often goes to whoever answers next.</h2>
+        <div class="prose">
+          <p>You’re on a job, at lunch, or it’s after hours. The phone rings. It goes to voicemail.</p>
+          <p>The person on the other end has a real need — a leaking pipe, a dead air conditioner, a damaged roof, a last-minute salon appointment. They called you first. If they land in voicemail, many will not leave a message. They will call the next business on the list.</p>
+          <p>A missed call is not just a missed conversation. It is work that may go to a competitor who picked up, or who got back to them first.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="how">
+      <div class="wrap">
+        <p class="section-kicker">How it works</p>
+        <h2>Three steps. The customer stays with you.</h2>
+        <div class="steps">
+          <article class="step">
+            <div class="step-num" aria-hidden="true">1</div>
+            <h3>They call, and you miss it.</h3>
+            <p>A customer dials the business number they already use. You’re with a client, on another call, or closed for the night.</p>
+          </article>
+          <article class="step">
+            <div class="step-num" aria-hidden="true">2</div>
+            <h3>They get an automatic text within 60 seconds.</h3>
+            <p>Instead of sitting in voicemail, they hear from your business right away — even when you cannot pick up.</p>
+          </article>
+          <article class="step">
+            <div class="step-num" aria-hidden="true">3</div>
+            <h3>The text includes a booking link.</h3>
+            <p>They can schedule with you on the spot, instead of calling a competitor down the list.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="who">
+      <div class="wrap">
+        <p class="section-kicker">Who it’s for</p>
+        <h2>Trades and salons in Jonesboro and Northeast Arkansas.</h2>
+        <div class="who-grid">
+          <div class="who-card">HVAC</div>
+          <div class="who-card">Plumbing</div>
+          <div class="who-card">Roofing</div>
+          <div class="who-card">Cleaning</div>
+          <div class="who-card">Salons</div>
+        </div>
+        <p class="who-note">If you run a local service business here and you cannot always get to the phone, this is built for you. Other nearby service businesses are welcome to get in touch too.</p>
+      </div>
+    </section>
+
+    <section class="navy-band" id="pricing">
+      <div class="wrap">
+        <p class="section-kicker">Trial and pricing</p>
+        <h2>Try it free for 7 days.</h2>
+        <p class="prose" style="color:#f3eee6;max-width:40rem;">See how missed calls are handled on your line before you pay anything. After the trial, billing is a simple monthly rate. No long-term contract — you can cancel before the next month.</p>
+        <div class="price-card">
+          <p class="trial-badge">7-day free trial</p>
+          <h3>Monthly, after the trial</h3>
+          <!-- Donneshia: set the monthly price. Replace every $[PRICE] on this page with your actual amount, for example $197/month. This is a placeholder only. -->
+          <p class="price">$[PRICE]<span>/month</span></p>
+          <p>One straightforward monthly price after your free week. The amount above is a placeholder until the price is set.</p>
+          <p style="margin-top:1rem;"><a class="btn btn-primary" href="#contact">Request your free trial</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="faq">
+      <div class="wrap">
+        <p class="section-kicker">FAQ</p>
+        <h2>Short answers before you start.</h2>
+        <div class="faq">
+          <details>
+            <summary>Do I need a new phone number?</summary>
+            <p>No. This is set up around the business number customers already dial, so they keep calling the number they know.</p>
+          </details>
+          <details>
+            <summary>How fast is the text?</summary>
+            <p>The service is built to send an automatic text within 60 seconds of a missed call. Delivery can occasionally vary slightly depending on the mobile carrier.</p>
+          </details>
+          <details>
+            <summary>What does the customer receive?</summary>
+            <p>A short text from your business and a booking link, so they can schedule instead of calling someone else.</p>
+          </details>
+          <details>
+            <summary>What does the free trial include?</summary>
+            <p>Seven days to see the missed-call text-back on your line before monthly billing starts. Use the form below to request a trial. A real person will follow up.</p>
+          </details>
+          <details>
+            <summary>Who is this for?</summary>
+            <p>HVAC, plumbing, roofing, cleaning, and salon businesses in Jonesboro and across Northeast Arkansas. If you’re a local service business nearby, you’re welcome to reach out.</p>
+          </details>
+          <details>
+            <summary>How do I get started?</summary>
+            <p>Fill out the contact form on this page. It opens an email to Donneshia in your mail app so you can send the request directly. You’ll hear back from a real person — not an automated sales bot.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <p class="section-kicker">Get started</p>
+        <h2>Request your free 7-day trial.</h2>
+        <p class="form-note">Tell us about your business. When you submit, your mail app will open with a ready-to-send email. Nothing is stored on this website.</p>
+        <form id="trial-form" action="mailto:support@manifestmiraclecoachingwithdonneshia.com" method="post" enctype="text/plain" novalidate>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required maxlength="120">
+            <p class="error" id="err-name" hidden>Please enter your name.</p>
+          </div>
+          <div class="field">
+            <label for="business">Business name</label>
+            <input id="business" name="business" type="text" autocomplete="organization" required maxlength="160">
+            <p class="error" id="err-business" hidden>Please enter your business name.</p>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="40" inputmode="tel">
+            <p class="error" id="err-phone" hidden>Please enter a phone number.</p>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="160">
+            <p class="error" id="err-email" hidden>Please enter a valid email address.</p>
+          </div>
+          <div class="field">
+            <label for="business-type">Business type</label>
+            <select id="business-type" name="business-type" required>
+              <option value="">Select one</option>
+              <option value="HVAC">HVAC</option>
+              <option value="Plumbing">Plumbing</option>
+              <option value="Roofing">Roofing</option>
+              <option value="Cleaning">Cleaning</option>
+              <option value="Salon">Salon</option>
+              <option value="Other">Other</option>
+            </select>
+            <p class="error" id="err-business-type" hidden>Please choose a business type.</p>
+          </div>
+          <div class="field">
+            <label for="message">Message <span class="hint">(optional)</span></label>
+            <textarea id="message" name="message" maxlength="2000" placeholder="Hours, number of missed calls, or anything else we should know."></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Open email to request trial</button>
+        </form>
+        <p id="form-status" role="status" aria-live="polite"></p>
+        <p class="direct-email">Prefer to write it yourself? Email <a href="mailto:support@manifestmiraclecoachingwithdonneshia.com">support@manifestmiraclecoachingwithdonneshia.com</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span class="brand-name">Donneshia Legacy AI</span>
+      <p>Missed-call text-back for local businesses in Jonesboro and Northeast Arkansas.</p>
+      <p>Contact: <a href="mailto:support@manifestmiraclecoachingwithdonneshia.com">support@manifestmiraclecoachingwithdonneshia.com</a></p>
+      <p>&copy; <span id="year">2026</span> Donneshia Legacy AI. This page does not promise a set number of recovered jobs. Results depend on your call volume, close rate, and how customers respond.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var CONTACT = "support@manifestmiraclecoachingwithdonneshia.com";
+      var form = document.getElementById("trial-form");
+      var statusEl = document.getElementById("form-status");
+      var year = document.getElementById("year");
+      if (year) year.textContent = String(new Date().getFullYear());
+
+      function val(id) {
+        var el = document.getElementById(id);
+        return el ? el.value.trim() : "";
+      }
+
+      function showError(id, on) {
+        var input = document.getElementById(id);
+        var err = document.getElementById("err-" + id);
+        if (input) input.classList.toggle("is-invalid", !!on);
+        if (err) {
+          err.hidden = !on;
+          err.classList.toggle("show", !!on);
+        }
+      }
+
+      function isEmail(s) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+      }
+
+      window.buildTrialMailto = function (data) {
+        var subject = "7-day trial request: " + data.business + " (" + data.businessType + ")";
+        var lines = [
+          "Name: " + data.name,
+          "Business: " + data.business,
+          "Phone: " + data.phone,
+          "Email: " + data.email,
+          "Business type: " + data.businessType,
+          "Message: " + (data.message || "(none)")
+        ];
+        return "mailto:" + CONTACT +
+          "?subject=" + encodeURIComponent(subject) +
+          "&body=" + encodeURIComponent(lines.join("\n"));
+      };
+
+      if (!form) return;
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var data = {
+          name: val("name"),
+          business: val("business"),
+          phone: val("phone"),
+          email: val("email"),
+          businessType: val("business-type"),
+          message: val("message")
+        };
+        var bad = {
+          name: !data.name,
+          business: !data.business,
+          phone: !data.phone,
+          email: !data.email || !isEmail(data.email),
+          "business-type": !data.businessType
+        };
+        showError("name", bad.name);
+        showError("business", bad.business);
+        showError("phone", bad.phone);
+        showError("email", bad.email);
+        showError("business-type", bad["business-type"]);
+
+        if (bad.name || bad.business || bad.phone || bad.email || bad["business-type"]) {
+          statusEl.className = "err";
+          statusEl.textContent = "Please fix the highlighted fields, then try again.";
+          var first = form.querySelector(".is-invalid");
+          if (first) first.focus();
+          return;
+        }
+
+        var url = window.buildTrialMailto(data);
+        statusEl.className = "ok";
+        statusEl.textContent = "Your mail app should open with a ready-to-send message. If it does not, email " + CONTACT + " with the same details.";
+        window.location.href = url;
+      });
+    })();
+  </script>
+</body>
+</html>
