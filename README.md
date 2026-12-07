@@ -13,4 +13,4 @@ Both plans are month-to-month, with no contract. The free 7-day trial starts whe
 
 ## Contact form
 
-The form builds a `mailto:` message to `support@manifestmiraclecoachingwithdonneshia.com`. No backend and no third-party form account.
+The form builds a `mailto:` message to `donneshialegacyai@gmail.com`. No backend and no third-party form account.
