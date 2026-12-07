@@ -4,10 +4,13 @@ Public sales page for **Donneshia Legacy AI** missed-call text-back, for Jonesbo
 
 Live: https://donneshia42.github.io/missed-call-text-back/
 
-## Edit the monthly price
+## Pricing
 
-In `index.html`, search for `$[PRICE]` and replace it with the real monthly price. There is an HTML comment in the pricing section as a reminder.
+- **Recover + Reviews** (recommended): $147/month, $0 setup
+- **Recover**: $97/month, $0 setup
+
+Both plans are month-to-month, with no contract. The free 7-day trial starts when forwarding is confirmed and texting can go live, not at signup. If no real missed caller receives a text-back in the first 30 days after the system is live, the first month is refunded. Carrier registration fees already paid to file registration are not refunded.
 
 ## Contact form
 
-The form builds a `mailto:` message to `support@manifestmiraclecoachingwithdonneshia.com` (the public support address already listed on the Pro Client Setup Kit site). No backend and no third-party form account. To use a different inbox, change that address in the form `action`, the visible email links, and the `CONTACT` variable in the script.
+The form builds a `mailto:` message to `support@manifestmiraclecoachingwithdonneshia.com`. No backend and no third-party form account.

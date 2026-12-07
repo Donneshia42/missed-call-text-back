@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Missed Calls Mean Lost Jobs | Donneshia Legacy AI</title>
-  <meta name="description" content="Missed-call text-back for Jonesboro and Northeast Arkansas businesses. When you miss a call, the customer gets an automatic text within 60 seconds with a booking link. Free 7-day trial. HVAC, plumbing, roofing, cleaning, and salons.">
+  <meta name="description" content="Missed-call text-back for Jonesboro and Northeast Arkansas businesses. Automatic text within 60 seconds with a booking link. Recover is $97/month; Recover + Reviews is $147/month. $0 setup, month-to-month, and a free 7-day trial that starts when texting is live.">
   <meta name="theme-color" content="#12243f">
   <link rel="canonical" href="https://donneshia42.github.io/missed-call-text-back/">
   <meta property="og:title" content="Missed Calls Mean Lost Jobs | Donneshia Legacy AI">
-  <meta property="og:description" content="When a Jonesboro customer hits your voicemail, they often call the next company. We text them back within 60 seconds with a booking link. Free 7-day trial.">
+  <meta property="og:description" content="When a Jonesboro customer hits your voicemail, they often call the next company. We text them back within 60 seconds with a booking link. Plans at $97 or $147 a month, $0 setup, and a free 7-day trial that starts when texting is live.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://donneshia42.github.io/missed-call-text-back/">
   <meta property="og:locale" content="en_US">
@@ -252,39 +252,74 @@
       color: var(--navy-deep);
     }
     .who-note { margin-top: 1.15rem; max-width: 42rem; }
-    .price-card {
+    .plans {
+      display: grid;
+      gap: 1rem;
       margin-top: 1.5rem;
+    }
+    @media (min-width: 800px) {
+      .plans { grid-template-columns: 1.05fr 0.95fr; align-items: stretch; }
+    }
+    .price-card {
       background: var(--white);
       color: var(--ink);
       border-radius: 0.5rem;
-      padding: 1.5rem 1.25rem 1.6rem;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 1.25rem 1.15rem 1.35rem;
+      border: 1px solid var(--line);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
-      max-width: 28rem;
+      display: flex;
+      flex-direction: column;
     }
-    .price-card h3 { margin-bottom: 0.25rem; }
+    .price-card.featured {
+      border: 2px solid var(--gold);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+    .price-card h3 { margin-bottom: 0.15rem; color: var(--navy-deep); font-size: 1.35rem; }
     .price {
       font-family: "Source Serif 4", Georgia, serif;
-      font-size: clamp(2rem, 6vw, 2.6rem);
+      font-size: clamp(2rem, 6vw, 2.5rem);
       font-weight: 700;
       color: var(--navy-deep);
       line-height: 1.15;
-      margin: 0.35rem 0 0.7rem;
+      margin: 0.3rem 0 0.35rem;
     }
     .price span { font-size: 1.05rem; font-family: "Source Sans 3", sans-serif; font-weight: 600; color: var(--muted); }
-    .price-card p { color: var(--muted); }
-    .trial-badge {
-      display: inline-block;
-      background: #eef6ef;
-      color: var(--ok);
+    .price-card .setup {
       font-weight: 700;
-      font-size: 0.85rem;
+      color: var(--ok);
+      margin-bottom: 0.7rem;
+    }
+    .price-card ul {
+      margin: 0 0 1rem;
+      padding-left: 1.15rem;
+      color: var(--ink);
+      flex: 1;
+    }
+    .price-card li { margin: 0.38rem 0; }
+    .price-card .btn { width: 100%; margin-top: auto; }
+    .trial-badge, .recommend-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-weight: 700;
+      font-size: 0.8rem;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       padding: 0.25rem 0.55rem;
       border-radius: 999px;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.55rem;
     }
+    .trial-badge { background: #eef6ef; color: var(--ok); }
+    .recommend-badge { background: #f3e6c0; color: var(--navy-deep); }
+    .terms-box {
+      margin-top: 1.35rem;
+      max-width: 46rem;
+      color: #f3eee6;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 0.4rem;
+      padding: 1.15rem 1.15rem 1.2rem;
+    }
+    .terms-box h3 { color: var(--white); margin-bottom: 0.55rem; }
+    .terms-box p + p { margin-top: 0.7rem; }
     .faq { display: grid; gap: 0.7rem; margin-top: 1.25rem; max-width: 46rem; }
     details {
       background: var(--white);
@@ -456,14 +491,42 @@
       <div class="wrap">
         <p class="section-kicker">Trial and pricing</p>
         <h2>Try it free for 7 days.</h2>
-        <p class="prose" style="color:#f3eee6;max-width:40rem;">See how missed calls are handled on your line before you pay anything. After the trial, billing is a simple monthly rate. No long-term contract — you can cancel before the next month.</p>
-        <div class="price-card">
-          <p class="trial-badge">7-day free trial</p>
-          <h3>Monthly, after the trial</h3>
-          <!-- Donneshia: set the monthly price. Replace every $[PRICE] on this page with your actual amount, for example $197/month. This is a placeholder only. -->
-          <p class="price">$[PRICE]<span>/month</span></p>
-          <p>One straightforward monthly price after your free week. The amount above is a placeholder until the price is set.</p>
-          <p style="margin-top:1rem;"><a class="btn btn-primary" href="#contact">Request your free trial</a></p>
+        <p class="prose" style="color:#f3eee6;max-width:42rem;">Your free week starts when call forwarding is confirmed and texting can go live — not when you first get in touch. After the trial, choose a simple monthly plan. Setup is $0. Both plans are month-to-month, with no contract.</p>
+        <div class="plans">
+          <article class="price-card featured" aria-labelledby="plan-reviews">
+            <p class="recommend-badge">Recommended</p>
+            <h3 id="plan-reviews">Recover + Reviews</h3>
+            <p class="price">$147<span>/month</span></p>
+            <p class="setup">$0 setup</p>
+            <ul>
+              <li>Everything in Recover</li>
+              <li>Automatic Google review requests after a job is marked done</li>
+              <li>A short follow-up if the customer does not reply to the review request</li>
+              <li>A weekly recap of missed calls and replies</li>
+            </ul>
+            <a class="btn btn-primary" href="#contact">Request this plan</a>
+          </article>
+          <article class="price-card" aria-labelledby="plan-recover">
+            <p class="trial-badge">Also available</p>
+            <h3 id="plan-recover">Recover</h3>
+            <p class="price">$97<span>/month</span></p>
+            <p class="setup">$0 setup</p>
+            <ul>
+              <li>Missed-call text-back on the number customers already dial</li>
+              <li>A two-way inbox</li>
+              <li>Owner alerts when a call is missed</li>
+              <li>Setup and texting registration filing, done with you</li>
+              <li>One-time carrier registration included — no surprise registration fee</li>
+              <li>1,000 text segments per month included; if you go over, we tell you in writing first and only pass through the actual texting cost</li>
+            </ul>
+            <a class="btn btn-primary" href="#contact">Request this plan</a>
+          </article>
+        </div>
+        <div class="terms-box">
+          <h3>Trial, billing, and the first-month refund</h3>
+          <p>Both plans are month-to-month, with no contract. You can cancel anytime. Setup is $0.</p>
+          <p>The free 7-day trial does not start at signup, and it does not run during the carrier wait. Your trial starts when call forwarding is confirmed and texting can go live, so you do not lose trial days while the texting registration is being reviewed.</p>
+          <p>The paid month does not start until forwarding is confirmed and texting can go live (and after your free 7 days). If no real missed caller receives a text-back in the first 30 days after the system is live, we refund that first month. Carrier registration fees already paid to file the texting registration are the one exception; those are not refunded.</p>
         </div>
       </div>
     </section>
@@ -487,7 +550,19 @@
           </details>
           <details>
             <summary>What does the free trial include?</summary>
-            <p>Seven days to see the missed-call text-back on your line before monthly billing starts. Use the form below to request a trial. A real person will follow up.</p>
+            <p>Seven days to see the missed-call text-back on your line before monthly billing starts. The trial does not start when you first reach out, and it does not run while carriers review the texting registration. It starts when call forwarding is confirmed and texting can go live. Use the form below to request a trial. A real person will follow up.</p>
+          </details>
+          <details>
+            <summary>What are the monthly plans?</summary>
+            <p>Recover is $97 a month. Recover + Reviews, the recommended plan, is $147 a month. Both have $0 setup, are month-to-month with no contract, and can be canceled anytime.</p>
+          </details>
+          <details>
+            <summary>What does “Reviews” include?</summary>
+            <p>Recover + Reviews includes everything in Recover, plus automatic Google review requests after a job is marked done, a short follow-up if the customer does not reply to that request, and a weekly recap of missed calls and replies.</p>
+          </details>
+          <details>
+            <summary>What is the first-month refund guarantee?</summary>
+            <p>If no real missed caller receives a text-back in the first 30 days after the system is live, we refund that first month. Carrier registration fees already paid to file the texting registration are the one exception; those are not refunded. The paid month does not start until forwarding is confirmed and texting can go live.</p>
           </details>
           <details>
             <summary>Who is this for?</summary>
@@ -495,7 +570,7 @@
           </details>
           <details>
             <summary>How do I get started?</summary>
-            <p>Fill out the contact form on this page. It opens an email to Donneshia in your mail app so you can send the request directly. You’ll hear back from a real person — not an automated sales bot.</p>
+            <p>Fill out the contact form on this page and tell us which plan you want. It opens an email to Donneshia in your mail app so you can send the request directly. You’ll hear back from a real person — not an automated sales bot.</p>
           </details>
         </div>
       </div>
@@ -505,7 +580,7 @@
       <div class="wrap">
         <p class="section-kicker">Get started</p>
         <h2>Request your free 7-day trial.</h2>
-        <p class="form-note">Tell us about your business. When you submit, your mail app will open with a ready-to-send email. Nothing is stored on this website.</p>
+        <p class="form-note">Tell us about your business and which plan you want — Recover at $97/month or Recover + Reviews at $147/month. When you submit, your mail app will open with a ready-to-send email. Nothing is stored on this website.</p>
         <form id="trial-form" action="mailto:support@manifestmiraclecoachingwithdonneshia.com" method="post" enctype="text/plain" novalidate>
           <div class="field">
             <label for="name">Your name</label>
@@ -539,6 +614,15 @@
               <option value="Other">Other</option>
             </select>
             <p class="error" id="err-business-type" hidden>Please choose a business type.</p>
+          </div>
+          <div class="field">
+            <label for="plan">Which plan? <span class="hint">(optional)</span></label>
+            <select id="plan" name="plan">
+              <option value="">Select one</option>
+              <option value="Recover + Reviews ($147/month)">Recover + Reviews — $147/month (recommended)</option>
+              <option value="Recover ($97/month)">Recover — $97/month</option>
+              <option value="Not sure yet">Not sure yet</option>
+            </select>
           </div>
           <div class="field">
             <label for="message">Message <span class="hint">(optional)</span></label>
@@ -596,6 +680,7 @@
           "Phone: " + data.phone,
           "Email: " + data.email,
           "Business type: " + data.businessType,
+          "Plan: " + (data.plan || "(not specified)"),
           "Message: " + (data.message || "(none)")
         ];
         return "mailto:" + CONTACT +
@@ -613,6 +698,7 @@
           phone: val("phone"),
           email: val("email"),
           businessType: val("business-type"),
+          plan: val("plan"),
           message: val("message")
         };
         var bad = {
